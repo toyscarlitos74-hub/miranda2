@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Integrales // NEO-PURPLE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0c0813;
+            --purple-light: #d8b4fe;
+            --purple-core: #7c3aed;
+            --purple-dark: #4c1d95;
+            --neon-pink: #f43f5e;
+            --border-dark: #1e1b4b;
+            --card-bg: #130d22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-main);
+            background-image: 
+                linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .neo-box {
+            background: var(--card-bg);
+            border: 3px solid #000000;
+            border-radius: 4px;
+            padding: 30px;
+            width: 100%;
+            max-width: 580px;
+            box-shadow: 8px 8px 0px #000000, 12px 12px 0px var(--purple-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neo-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--purple-light), var(--purple-core), var(--neon-pink));
+        }
+
+        .header-zone {
+            margin-bottom: 25px;
+            border-bottom: 3px dashed #000000;
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--purple-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h1 span {
+            color: var(--neon-pink);
+        }
+
+        .subtitle {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: #a78bfa;
+            margin-top: 5px;
+        }
+
+        .input-block {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-container {
+            display: flex;
+            border: 3px solid #000000;
+            background: #000000;
+            box-shadow: 4px 4px 0px var(--purple-dark);
+        }
+
+        .input-prefix {
+            background: var(--purple-core);
+            padding: 12px 15px;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            border-right: 3px solid #000000;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            background: #181227;
+            border: none;
+            padding: 12px 15px;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            color: #fff;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            background: #211836;
+        }
+
+        .btn-action {
+            width: 100%;
+            background: var(--purple-light);
+            color: #000000;
+            border: 3px solid #000000;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.15s ease-in-out;
+            margin-top: 10px;
+        }
+
+        .btn-action:hover {
+            background: var(--purple-core);
+            color: #ffffff;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000000;
+        }
+
+        .btn-action:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        .output-zone {
+            margin-top: 30px;
+            background: #000000;
+            border: 3px solid var(--purple-core);
+            padding: 20px;
+            display: none;
+            box-shadow: inset 0px 0px 10px rgba(124, 58, 237, 0.3);
+        }
+
+        .output-header {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--neon-pink);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .output-header::after {
+            content: '[INTEGRAL_TRACE]';
+            color: var(--purple-light);
+        }
+
+        .output-main {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2rem;
+            color: #ffffff;
+            font-weight: 700;
+            word-break: break-all;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--purple-dark);
+        }
+
+        .output-steps {
+            margin-top: 15px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .step-block {
+            margin-bottom: 16px;
+            padding: 12px;
+            background: #0d0918;
+            border-left: 4px solid var(--neon-pink);
+            border-top: 1px solid #221936;
+            border-right: 1px solid #221936;
+            border-bottom: 1px solid #221936;
+        }
+
+        .step-title {
+            font-family: 'Space Mono', monospace;
+            color: var(--purple-light);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .step-formula {
+            font-family: 'Space Mono', monospace;
+            color: #a78bfa;
+            font-size: 0.8rem;
+            background: #140e24;
+            padding: 4px 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="neo-box">
+        <div class="header-zone">
+            <h1>INTEGRAL <span>//</span> DIRECT</h1>
+            <div class="subtitle">>_ instant antiderivative engine</div>
+        </div>
+        
+        <div class="input-block">
+            <label for="funcion">Ingresa los términos de la función f(x):</label>
+            <div class="input-container">
+                <div class="input-prefix">∫ (</div>
+                <input type="text" id="funcion" placeholder="3x^2 + cos(x) - 5" autocomplete="off">
+                <div class="input-prefix" style="border-right: none; border-left: 3px solid #000000;">) dx</div>
+            </div>
+        </div>
+
+        <button class="btn-action" onclick="calcularIntegral()">[ Ejecutar Integración ]</button>
+
+        <div class="output-zone" id="resultBox">
+            <div class="output-header">Resultado del Cálculo</div>
+            <div class="output-main" id="integralResultado"></div>
+            <div class="output-steps" id="pasosResultado"></div>
+        </div>
+    </div>
+
+    <script>
+        function calcularIntegral() {
+            let input = document.getElementById('funcion').value.trim();
+            if (!input) return;
+
+            input = input.replace(/\s+/g, '').toLowerCase();
+            
+            // Reutilizamos un motor de regex adaptado para separar términos limpios
+            let terminosRaw = input.match(/([+-]?(?:(?:\d*(?:\.\d+)?(?:sin|cos)\(x\))|(?:\d*(?:\.\d+)?\/x)|(?:\d*(?:\.\d+)?x\^\d+)|(?:\d*(?:\.\d+)?x)|(?:\d+(?:\.\d+)?)))/g);
+            
+            if (!terminosRaw) {
+                alert("Sintaxis no reconocida.");
+                return;
+            }
+
+            let resultadoTerminos = [];
+            let pasosHtml = "<div style='font-weight:700; margin-bottom:10px; text-transform:uppercase; color:#fff;'>[ Desglose Operacional ]</div>";
+
+            terminosRaw.forEach((termino, index) => {
+                if(termino === "" || termino === "+" || termino === "-") return;
+
+                let signo = '';
+                let tProcesar = termino;
+
+                if (termino.startsWith('+')) {
+                    tProcesar = termino.substring(1);
+                } else if (termino.startsWith('-')) {
+                    signo = '-';
+                    tProcesar = termino.substring(1);
+                }
+
+                pasosHtml += `<div class="step-block">`;
+                pasosHtml += `<div class="step-title">Término ${index + 1}: ${termino}</div>`;
+
+                // --- 1. CASO SENO ---
+                if (tProcesar.includes('sin(x)')) {
+                    let coefRaw = tProcesar.replace('sin(x)', '');
+                    let coef = coefRaw === '' ? 1 : parseFloat(coefRaw);
+                    if (signo === '-') coef = -coef;
+
+                    let nuevoCoef = -coef; // La integral de sin(x) es -cos(x)
+
+                    pasosHtml += `<div class="step-formula">Fórmula: ∫ c * sin(x) dx = c * (-cos(x))</div>`;
+                    pasosHtml += `<div>• Extraemos la constante: <b>${coef}</b>.</div>`;
+                    
+                    if (coef === 1) {
+                        pasosHtml += `<div>• La integral directa del seno cambia a coseno negativo: <b>-cos(x)</b>.</div>`;
+                    } else {
+                        pasosHtml += `<div>• Multiplicamos los signos: <b>(${coef}) * (-cos(x)) = ${nuevoCoef}cos(x)</b>.</div>`;
+                    }
+                    
+                    let termResult = `${nuevoCoef > 0 ? '+' : ''}${nuevoCoef === 1 ? '' : (nuevoCoef === -1 ? '-' : nuevoCoef)}cos(x)`;
+                    pasosHtml += `<div>• Resultado del bloque: <b>${termResult}</b></div>`;
+                    resultadoTerminos.push(termResult);
+                }
+                
+                // --- 2. CASO COSENO ---
+                else if (tProcesar.includes('cos(x)')) {
+                    let coefRaw = tProcesar.replace('cos(x)', '');
+                    let coef = coefRaw === '' ? 1 : parseFloat(coefRaw);
+                    if (signo === '-') coef = -coef;
+
+                    pasosHtml += `<div class="step-formula">Fórmula: ∫ c * cos(x) dx = c * sin(x)</div>`;
+                    pasosHtml += `<div>• Extraemos la constante: <b>${coef}</b>.</div>`;
+                    pasosHtml += `<div>• La integral directa del coseno genera un seno positivo sin alterar signos.</div>`;
+                    
+                    let termResult = `${coef > 0 ? '+' : ''}${coef === 1 ? '' : (coef === -1 ? '-' : coef)}sin(x)`;
+                    pasosHtml += `<div>• Resultado del bloque: <b>${termResult}</b></div>`;
+                    resultadoTerminos.push(termResult);
+                }
+
+                // --- 3. CASO INTEGRAL DE 1/x (LOGARITMO) ---
+                else if (tProcesar.includes('/x')) {
+                    let coefRaw = tProcesar.split('/x')[0];
+                    let coef = (coefRaw === '' || coefRaw === '+') ? 1 : (coefRaw === '-' ? -1 : parseFloat(coefRaw));
+                    if (signo === '-' && coef > 0) coef = -coef;
+
+                    pasosHtml += `<div class="step-formula">Fórmula: ∫ (c / x) dx = c * ln|x|</div>`;
+                    pasosHtml += `<div>• Identificamos que el término tiene la forma de un diferencial sobre x.</div>`;
+                    pasosHtml += `<div>• Extraemos el numerador constante: <b>${coef}</b>.</div>`;
+                    pasosHtml += `<div>• La integración directa produce un logaritmo natural con valor absoluto.</div>`;
+                    
+                    let termResult = `${coef > 0 ? '+' : ''}${coef === 1 ? '' : (coef === -1 ? '-' : coef)}ln|x|`;
+                    pasosHtml += `<div>• Resultado del bloque: <b>${termResult}</b></div>`;
+                    resultadoTerminos.push(termResult);
+                }
+
+                // --- 4. CASO POTENCIA ALGEBRAICA (x^n) ---
+                else if (tProcesar.includes('x^')) {
+                    let partes = tProcesar.split('x^');
+                    let coef = partes[0] === '' ? 1 : parseFloat(partes[0]);
+                    let exp = parseFloat(partes[1]);
+                    if (signo === '-') coef = -coef;
+
+                    let nuevoExp = exp + 1;
+                    pasosHtml += `<div class="step-formula">Regla de la Potencia Inversa: ∫ c * x^n dx = (c * x^(n+1)) / (n+1)</div>`;
+                    pasosHtml += `<div>• Coeficiente base <b>c = ${coef}</b>, Exponente actual <b>n = ${exp}</b>.</div>`;
+                    pasosHtml += `<div>• Aumentamos el grado del exponente por uno: <b>${exp} + 1 = ${nuevoExp}</b>.</div>`;
+                    
+                    let termResult = "";
+                    if (coef % nuevoExp === 0) {
+                        let div = coef / nuevoExp;
+                        pasosHtml += `<div>• La división es exacta: <b>${coef} / ${nuevoExp} = ${div}</b>.</div>`;
+                        termResult = `${div > 0 ? '+' : ''}${div === 1 ? '' : (div === -1 ? '-' : div)}x^${nuevoExp}`;
+                    } else {
+                        pasosHtml += `<div>• La división se expresa como fracción: <b>(${coef}/${nuevoExp})x^${nuevoExp}</b>.</div>`;
+                        termResult = `${coef > 0 ? '+' : ''}(${coef}/${nuevoExp})x^${nuevoExp}`;
+                    }
+                    
+                    pasosHtml += `<div>• Resultado del bloque: <b>${termResult}</b></div>`;
+                    resultadoTerminos.push(termResult);
+                } 
+
+                // --- 5. CASO LINEAL (x) ---
+                else if (tProcesar.includes('x')) {
+                    let partes = tProcesar.split('x');
+                    let coef = partes[0] === '' ? 1 : parseFloat(partes[0]);
+                    if (signo === '-') coef = -coef;
+                    
+                    pasosHtml += `<div class="step-formula">Regla de Potencia Inversa (n=1): ∫ c * x dx = (c * x^2) / 2</div>`;
+                    pasosHtml += `<div>• Variable con exponente implícito 1. Al sumarle uno se transforma en <b>x^2</b>.</div>`;
+                    
+                    let termResult = "";
+                    if (coef % 2 === 0) {
+                        let div = coef / 2;
+                        termResult = `${div > 0 ? '+' : ''}${div === 1 ? '' : (div === -1 ? '-' : div)}x^2`;
+                    } else {
+                        termResult = `${coef > 0 ? '+' : ''}(${coef}/2)x^2`;
+                    }
+                    pasosHtml += `<div>• Resultado del bloque: <b>${termResult}</b></div>`;
+                    resultadoTerminos.push(termResult);
+                } 
+
+                // --- 6. CASO CONSTANTE PURA ---
+                else {
+                    let coef = parseFloat(termino);
+                    pasosHtml += `<div class="step-formula">Regla de la Constante: ∫ c dx = c * x</div>`;
+                    pasosHtml += `<div>• Al integrar una constante pura <b>${coef}</b>, se le añade la variable independiente del diferencial (x).</div>`;
+                    
+                    let termResult = `${coef > 0 ? '+' : ''}${coef}x`;
+                    pasosHtml += `<div>• Resultado del bloque: <b>${termResult}</b></div>`;
+                    resultadoTerminos.push(termResult);
+                }
+
+                pasosHtml += `</div>`;
+            });
+
+            // Ensamblamos la respuesta hilando términos y agregando el + C
+            let finalString = resultadoTerminos.join('');
+            if (finalString.startsWith('+')) finalString = finalString.substring(1);
+            if (finalString === '') finalString = '0';
+            
+            // Inyectamos la constante de integración infaltable
+            finalString += " + C";
+
+            document.getElementById('integralResultado').innerHTML = `F(x) = ${finalString}`;
+            document.getElementById('pasosResultado').innerHTML = pasosHtml;
+            document.getElementById('resultBox').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
